@@ -1,0 +1,10 @@
+{
+  "name": "ireal2jjazzlab",
+  "version": "0.1.0",
+  "description": "Convert iReal Pro playlists into JJazzLab .sng songs",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "dependencies": {
+    "@music-i18n/ireal-musicxml": "github:infojunkie/ireal-musicxml#v2.1.1"
+  }
+}

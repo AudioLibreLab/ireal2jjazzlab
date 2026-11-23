@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+*.sng
+*.mix
+*.musicxml
+_report.tsv
