@@ -1,6 +1,7 @@
 #!/bin/sh
 # Usage: ./ireal2jjazzlab <playlist> <sng_dir>
-# Converts an iReal Pro playlist into JJazzLab .sng songs.
+# Converts an iReal Pro playlist into JJazzLab .sng songs; a page with several
+# playlists gives a folder for each.
 set -eu
 if [ $# -ne 2 ]; then
   echo "Usage: $0 <playlist> <sng_dir>" >&2
@@ -10,4 +11,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 node "$here/ireal2musicxml.cjs" "$1" "$tmp"
-python3 -I "$here/musicxml2sng.py" "$tmp" "$2"
+for dir in "$tmp" "$tmp"/*/; do
+  ls "$dir" | grep -q '\.musicxml$' || continue
+  python3 -I "$here/musicxml2sng.py" "$dir" "$2${dir#"$tmp"}"
+done

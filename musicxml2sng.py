@@ -385,7 +385,7 @@ def main():
         meta = json.loads(x.with_suffix(".json").read_text(encoding="utf-8"))
         try:
             ms = parse_measures(x)
-            form, rh = build_song(meta["title"], meta["style"], meta["bpm"], ms, dst / (x.stem + ".sng"))
+            form, rh = build_song(meta["title"], meta["style"], meta.get("bpm"), ms, dst / (x.stem + ".sng"))
             report.append(f'{meta["title"]}\t{meta["style"]}\t{",".join(sorted(r or "?" for r in rh))}\t{" ".join(form)}')
             ok += 1
         except Exception as e:  # noqa: BLE001
