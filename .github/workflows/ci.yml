@@ -10,14 +10,19 @@ permissions:
 
 jobs:
   test:
+    name: Convert test songs (Node.js ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
         node: [18, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Get the code
+        uses: actions/checkout@v4
+      - name: Install Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: npm ci
-      - run: npm test
+      - name: Install the iReal Pro parser
+        run: npm ci
+      - name: Convert test songs and check the JJazzLab files
+        run: npm test
