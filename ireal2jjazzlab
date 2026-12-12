@@ -12,6 +12,6 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 node "$here/ireal2musicxml.cjs" "$1" "$tmp"
 for dir in "$tmp" "$tmp"/*/; do
-  ls "$dir" | grep -q '\.musicxml$' || continue
+  [ -d "$dir" ] && ls "$dir" | grep -q '\.musicxml$' || continue # no subfolder: "$tmp/*/" stays as is
   python3 -I "$here/musicxml2sng.py" "$dir" "$2${dir#"$tmp"}"
 done
