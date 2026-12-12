@@ -7,6 +7,45 @@ JJazzLab's graphical import.
 A whole playlist such as the community "Jazz 1460" (about 1,460 standards) converts in a few
 seconds. The resulting files open directly with **File > Open** in JJazzLab.
 
+## Quick start
+
+Install what it needs:
+
+```sh
+# Ubuntu, Debian
+sudo apt install git curl nodejs npm python3
+
+# Fedora
+sudo dnf install git curl nodejs npm python3
+
+# Arch
+sudo pacman -S git curl nodejs npm python
+```
+
+Then copy and paste this: it gets the main playlists from the iReal Pro site and converts them
+all into `~/JJazzLab/iReal`.
+
+```sh
+git clone https://github.com/AudioLibreLab/ireal2jjazzlab.git
+cd ireal2jjazzlab
+npm install
+curl -fL -o main-playlists.html https://www.irealpro.com/main-playlists/
+./ireal2jjazzlab main-playlists.html ~/JJazzLab/iReal
+```
+
+In JJazzLab: **File > Open**, and pick a song in one of the folders:
+
+| Folder        | Songs |
+|---------------|-------|
+| Jazz 1460     | 1,459 |
+| Pop 400       | 398   |
+| Brazilian 220 | 220   |
+| Blues 50      | 54    |
+| Latin 50      | 50    |
+| Country 50    | 50    |
+
+(December 2026; a song in several parts counts once.)
+
 ## What is converted
 
 - **Chords**, with their position in the bar. Every chord name is mapped to a symbol
@@ -50,29 +89,25 @@ seconds. The resulting files open directly with **File > Open** in JJazzLab.
 
 ## Installation
 
-```sh
-git clone https://github.com/AudioLibreLab/ireal2jjazzlab.git
-cd ireal2jjazzlab
-npm install
-```
-
-`npm install` fetches [ireal-musicxml](https://github.com/infojunkie/ireal-musicxml)
-(iReal Pro → MusicXML parser) directly from GitHub, as the package is no longer published on
-the npm registry.
+See [Quick start](#quick-start). `npm install` fetches
+[ireal-musicxml](https://github.com/infojunkie/ireal-musicxml) (iReal Pro → MusicXML parser).
 
 ## Getting a playlist
 
 This repository ships **no songs**: most charts are copyrighted standards. Get the playlists
 yourself:
 
-- **From the iReal Pro forums**: the "Main Playlists" section of the iReal Pro forums offers
-  free community playlists (Jazz 1460, Blues, Latin, Pop...). Each playlist is a link starting
-  with `irealb://`. Copy the link address and paste it into a text file, e.g. `jazz1460.txt`.
+- **Main playlists**: the [Main Playlists](https://www.irealpro.com/main-playlists/) page of the
+  iReal Pro site has Jazz 1460, Brazilian 220, Latin 50, Blues 50, Pop 400 and Country 50. Save the
+  page (or use the `curl` command of the quick start) to convert them all, or copy the address of
+  one link, starting with `irealb://`, into a text file, e.g. `jazz1460.txt`.
+- **More songs**: the [iReal Pro forums](https://forums.irealpro.com/), where members share their
+  charts as links of the same kind.
 - **From the iReal Pro app**: share a song or a playlist as an *HTML* file (iReal Pro
   "Share > HTML"). The HTML file can be used as is.
 
 Both forms are accepted: a text file containing the `irealb://` (or `irealbook://`) link, or an
-HTML page containing it.
+HTML page containing some. With several playlists, each one gets its own folder.
 
 ## Usage
 
